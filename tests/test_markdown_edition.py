@@ -1,7 +1,8 @@
 """Guards for the Markdown-only plugin in plugins/option-evaluator (the edition the plugin directory accepts).
 
-The plugin must hold only allowed file types, no script and no script reference, identical copies of its shared
-documents, and calculation rules that match the constants of the script edition (shared/eval_calc.py).
+The plugin must hold only allowed file types, no script and no script reference, one shared copy of its
+documents (each eval skill links to shared/ instead of carrying its own), a total text size within the plugin
+directory's limit, and calculation rules that match the constants of the script edition (shared/eval_calc.py).
 """
 import json
 import os
@@ -12,10 +13,12 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLUGIN = os.path.join(ROOT, "plugins", "option-evaluator")
 SKILLS_DIR = os.path.join(PLUGIN, "skills")
+SHARED = os.path.join(PLUGIN, "shared")
 ALLOWED_EXT = {".md", ".json", ".png"}
 ALLOWED_NAMES = {"LICENSE"}
 EVAL_SKILLS = ["eval-orchestrator", "eval-define", "eval-analyze", "eval-discover", "eval-compare", "eval-report"]
-HEADER = re.compile(r"\A<!-- Copy of plugins/option-evaluator/shared/[^>]*-->\n\n")
+# The plugin directory accepts at most 500 KiB of text for unverified organisations (PNG excluded). Keep a margin.
+TEXT_BUDGET = 480 * 1024
 
 sys.path.insert(0, os.path.join(ROOT, "shared"))
 import eval_calc  # noqa: E402
@@ -65,21 +68,30 @@ class MarkdownEditionTest(unittest.TestCase):
             self.assertIsNotNone(m, s)
             self.assertEqual(m.group(1), s)
             self.assertLessEqual(len(m.group(2)), 1024, s)
+            # references/X.md points into the skill's own folder (only eval-deep-research keeps one)
             for ref in set(re.findall(r"references/([A-Za-z0-9_.-]+\.md)", body)):
                 self.assertTrue(os.path.exists(os.path.join(SKILLS_DIR, s, "references", ref)), "%s -> %s" % (s, ref))
+            # ../../shared/X.md points at the single copy of the shared documents
+            for name in set(re.findall(r"\.\./\.\./shared/([A-Za-z0-9_.-]+\.md)", body)):
+                self.assertTrue(os.path.isfile(os.path.join(SHARED, name)), "%s -> shared/%s" % (s, name))
 
-    def test_shared_copies_in_sync(self):
-        shared = os.path.join(PLUGIN, "shared")
+    def test_eval_skills_link_to_shared_and_keep_no_copies(self):
+        shared_names = set(os.listdir(SHARED))
         for s in EVAL_SKILLS:
+            body = read(os.path.join(SKILLS_DIR, s, "SKILL.md"))
+            self.assertIn("../../shared/workspace-contract.md", body, s)
+            self.assertNotIn("references/", body, s)
             refs = os.path.join(SKILLS_DIR, s, "references")
-            for name in os.listdir(refs):
-                copy = HEADER.sub("", read(os.path.join(refs, name)), count=1)
-                self.assertEqual(copy, read(os.path.join(shared, name)), "%s/%s differs from shared/%s" % (s, name, name))
+            if os.path.isdir(refs):
+                dupes = sorted(set(os.listdir(refs)) & shared_names)
+                self.assertEqual(dupes, [], "%s keeps a copy of shared/%s" % (s, dupes))
 
-    def test_every_eval_skill_has_the_contract_and_calculation(self):
-        for s in EVAL_SKILLS:
-            for name in ("workspace-contract.md", "calculation.md", "validation.md", "procedures.md"):
-                self.assertTrue(os.path.exists(os.path.join(SKILLS_DIR, s, "references", name)), (s, name))
+    def test_plugin_text_fits_the_directory_limit(self):
+        total = sum(os.path.getsize(p) for p in files() if os.path.splitext(p)[1].lower() != ".png")
+        self.assertLessEqual(
+            total, TEXT_BUDGET,
+            "non-image files total %d bytes (%.1f KiB); the plugin directory accepts at most 500 KiB of text "
+            "for unverified organisations (PNG excluded), so keep one copy of each shared document" % (total, total / 1024))
 
     def test_skills_point_at_the_review_protocol(self):
         for s in ("eval-analyze", "eval-discover", "eval-compare"):

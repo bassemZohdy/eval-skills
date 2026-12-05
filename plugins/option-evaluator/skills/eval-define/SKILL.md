@@ -5,7 +5,7 @@ description: Starts an options evaluation. Captures the solution to be evaluated
 
 # eval-define
 
-First step of the eval chain: define, analyze, discover, compare, report. Produces the solution statement and a grouped requirements list. Follow the workspace contract in references/workspace-contract.md.
+First step of the eval chain: define, analyze, discover, compare, report. Produces the solution statement and a grouped requirements list. Follow the workspace contract in ../../shared/workspace-contract.md.
 
 ## Process
 
@@ -16,7 +16,7 @@ First step of the eval chain: define, analyze, discover, compare, report. Produc
 4. **Group by category.** Put requirements into 4 to 10 categories of at least two requirements each; merge a one-requirement category into the nearest one. Each category will become one criterion in eval-analyze, so keep categories distinct and avoid overlap.
 5. **Mark gates.** Flag must-have requirements that act as pass/fail filters, so eval-discover can exclude failing options early. Always ask whether these are gates: the deployment constraint (air-gap, data residency, no vendor-hosted component), vendor support and lifecycle (patches, upgrades and offline delivery under a contract), and licence terms. Each gate states in `gate_scope` whether third-party plugins or add-ons count. Also ask about each of these and flag the ones that apply: the protocol or standard being generally available in a vendor-supported release; platform support for every component of a package; local or regional support coverage; licensing and entitlement clarity (which SKU covers what); offline install, upgrade and licence validation; per-site independence (control plane loss, cold start). These flags are proposals: eval-analyze confirms them. Store the flag as `gate: true` on the requirement in `eval/requirements.json`, not only in the prose, so later skills read it reliably.
 6. **Review with the user.** Present the grouped list. Ask what to add, remove, or reprioritize. Apply changes. Do not move on until the user approves.
-7. **Write files.** `eval/requirements.md`, `eval/requirements.json`, `eval/cost.json` (assumptions only), and create `eval/status.json` with today's date by following 'Completing a step' in `references/procedures.md` (step `define`, with the solution slug you choose). Then check every file with `references/validation.md` and fix every reported problem before handing off.
+7. **Write files.** `eval/requirements.md`, `eval/requirements.json`, `eval/cost.json` (assumptions only), and create `eval/status.json` with today's date by following 'Completing a step' in `../../shared/procedures.md` (step `define`, with the solution slug you choose). Then check every file with `../../shared/validation.md` and fix every reported problem before handing off.
 8. **Hand off.** Tell the user the next step is eval-analyze.
 
 ## Quality rules

@@ -1,7 +1,7 @@
 {
   "name": "option-evaluator",
   "displayName": "Option Evaluator",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Evaluate options for a solution with Markdown-only skills: capture requirements, set weighted criteria and gates, research candidates with sourced evidence, score them with a verified calculation protocol, and write the report.",
   "author": { "name": "Bassem Zohdy" },
   "homepage": "https://github.com/bassemZohdy/eval-skills",

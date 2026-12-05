@@ -13,7 +13,7 @@
       "name": "option-evaluator",
       "source": "./plugins/option-evaluator",
       "description": "Markdown-only edition of the option evaluation skills: requirements, weighted criteria, sourced research, scoring with a verified calculation protocol, and a final report. No scripts.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "category": "productivity",
       "keywords": [
         "evaluation",

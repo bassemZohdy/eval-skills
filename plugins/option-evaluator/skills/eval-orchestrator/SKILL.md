@@ -5,12 +5,12 @@ description: Runs and resumes the whole options-evaluation chain (define, analyz
 
 # eval-orchestrator
 
-Entry point and traffic controller for the eval chain: define, analyze, discover, compare, report. It reads where the evaluation stands and runs the right step skill. It does no step work itself. Follow the workspace contract in references/workspace-contract.md.
+Entry point and traffic controller for the eval chain: define, analyze, discover, compare, report. It reads where the evaluation stands and runs the right step skill. It does no step work itself. Follow the workspace contract in ../../shared/workspace-contract.md.
 
 ## Process
 
 1. **Find the evaluation.** `eval/` lives in the project root. If the session has no project folder, ask the user to choose one first (contract rule 9).
-2. **Read the state.** Follow 'Status and next action' in `references/procedures.md`: read `eval/status.json` and decide, by hand, `action` (start, continue, rerun, or done), `next_step`, `skill`, `completed_steps`, `stale_steps`, `problems`, `archived`, and a short summary of what exists.
+2. **Read the state.** Follow 'Status and next action' in `../../shared/procedures.md`: read `eval/status.json` and decide, by hand, `action` (start, continue, rerun, or done), `next_step`, `skill`, `completed_steps`, `stale_steps`, `problems`, `archived`, and a short summary of what exists.
 3. **Repair first.** If `problems` is not empty, show them in plain words, name the skill that writes each file, and run that skill before anything else. Never guess around a missing or unreadable file.
 4. **Act on `action`.**
    - `start`: if the user has not said what decision is being made, ask for it in one sentence. Say the plan once: the five steps, with the user approving at the end of each. Then run eval-define.
