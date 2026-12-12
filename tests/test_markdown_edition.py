@@ -59,7 +59,14 @@ class MarkdownEditionTest(unittest.TestCase):
         m = json.loads(read(os.path.join(PLUGIN, ".claude-plugin", "plugin.json")))
         self.assertEqual(m["name"], "option-evaluator")
         self.assertEqual(m["license"], "Apache-2.0")
-        self.assertTrue(os.path.exists(os.path.join(PLUGIN, ".claude-plugin", "icon.png")))
+
+    def test_no_images_or_fonts(self):
+        # The Claude plugin directory refuses image and font files it cannot check
+        # ("Images or fonts that can't be checked"); the listing icon is uploaded on the
+        # portal's Listing tab instead (the PNG stays at the repository root).
+        exts = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".svg", ".ttf", ".otf", ".woff", ".woff2")
+        for p in files():
+            self.assertFalse(p.lower().endswith(exts), "%s is an image or font" % p)
 
     def test_frontmatter_and_reference_links(self):
         for s in EVAL_SKILLS + ["eval-deep-research"]:
