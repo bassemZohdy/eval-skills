@@ -14,12 +14,7 @@ A chain of Claude skills for evaluating options for a solution (products, platfo
 
 All skills share one workspace folder, `eval/`, in your project root. The contract is in `shared/workspace-contract.md`, which every skill follows.
 
-## Install
-
-```
-/plugin marketplace add bassemZohdy/eval-skills
-/plugin install option-evaluator@eval-skills
-```
+## Getting started
 
 Start with the orchestrator (ask Claude to help you choose between options), or with `eval-define`.
 
