@@ -48,7 +48,7 @@ counter-evidence searched for, and the unresolved gap.
 - The documentation of an open-source project with no commercial seller: `oss_project_docs`.
   When a vendor sells an enterprise edition built on the project, documentation of the
   enterprise features is `vendor`.
-- Code read at a pinned commit: `source_code`, cited as `path@commit` with `lines`.
+- Code read at one fixed revision: `source_code`, cited as the file path, an at sign, then the revision id (the contract's path-at-revision form), with `lines`.
 
 ## Verdict to eval label
 
