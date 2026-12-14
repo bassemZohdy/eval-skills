@@ -36,4 +36,4 @@ One row per claim per option per requirement, with the fields `evidence.json` ne
 | `scope` | `out_of_scope` when the evidence is about a component a gate excludes |
 | `lines` | for source code only, the line range read |
 
-The origin and verdict mappings continue in `eval-handoff-mapping.md`; load it with this file.
+The origin, verdict and gate rules continue in `eval-handoff-origin.md`, `eval-handoff-verdict.md` and `eval-handoff-gates.md`; load them with this file.
