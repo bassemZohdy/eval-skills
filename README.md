@@ -124,3 +124,7 @@ CI fails below 98. `tests/test_scorecard.py` keeps every case caught. The browse
 ## License
 
 Apache-2.0. See `LICENSE`.
+
+## Privacy
+
+The skills collect nothing and make no network requests of their own. See the [privacy policy](PRIVACY.md).
