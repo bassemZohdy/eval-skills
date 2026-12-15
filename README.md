@@ -46,7 +46,7 @@ For market-level questions, `eval-discover` may use `sector-overview` from the m
 /plugin install option-evaluator --marketplace bassemZohdy/eval-skills
 ```
 
-It lives in `plugins/option-evaluator/`: the same six skills plus `eval-deep-research`, with the calculations written as rules (`plugins/option-evaluator/shared/calculation.md`) and a 3 to 5 pass review protocol instead of `eval_calc.py`, and a Markdown report instead of HTML, spreadsheet and PDF exports. See its README.
+It lives in `plugins/option-evaluator/`: the same six skills plus `eval-deep-research`, with the calculations written as rules (`plugins/option-evaluator/shared/calculation.md`) and a 3 to 5 pass review protocol instead of `eval_calc.py`, and a Markdown report instead of HTML, spreadsheet and PDF exports. See its README. The listing in the Claude plugin directory reads a generated copy, `directory/claude/option-evaluator/` (the same files plus the listing links and icon): after changing the plugin, run `python scripts/build_claude_directory.py`; never edit that copy by hand.
 
 **Codex:** `codex plugin marketplace add bassemZohdy/eval-skills`, then `codex plugin add eval-skills@eval-skills`.
 
